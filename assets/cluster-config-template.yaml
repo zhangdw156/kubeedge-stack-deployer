@@ -1,0 +1,82 @@
+# KubeKey v4 Cluster Configuration Template
+# Usage: Use with inventory.yaml for cluster creation
+# Command: ./kk create cluster -f inventory.yaml -f cluster-config.yaml
+
+apiVersion: kubekey.kubesphere.io/v1
+kind: Config
+spec:
+  # Set to "cn" for China network environment (prioritize domestic mirrors)
+  zone: ""
+  
+  kubernetes:
+    kube_version: v1.28.0
+    helm_version: v3.12.1
+    sandbox_image:
+      tag: "3.9"
+    control_plane_endpoint:
+      # HA types: local, kube_vip, haproxy
+      # For local: add hostname resolution on all nodes
+      #   Master: 127.0.0.1 lb.kubesphere.local
+      #   Workers: <MASTER_IP> lb.kubesphere.local
+      type: local
+  
+  etcd:
+    etcd_version: v3.5.15
+  
+  image_registry:
+    type: ""
+    ha_vip: ""
+  
+  cri:
+    container_manager: containerd
+    crictl_version: v1.28.0
+  
+  cni:
+    type: calico
+    multi_cni: none
+    calico_version: v3.28.5
+  
+  storage_class:
+    local:
+      enabled: true
+      default: true
+    localpv_provisioner_version: 4.4.0
+  
+  dns:
+    coredns:
+      image:
+        tag: v1.10.1
+    nodelocaldns:
+      enabled: true
+      image:
+        tag: 1.22.23
+  
+  # External images to include in packages
+  image_manifests: []
+
+---
+# KubeSphere Configuration (Optional - can be installed separately via helm)
+# If using kk with KubeSphere, add this section:
+apiVersion: kubekey.kubesphere.io/v1
+kind: ClusterConfiguration
+metadata:
+  name: ks-installer
+  namespace: kubesphere-system
+spec:
+  monitoring:
+    enabled: true
+    prometheusReplicas: 1
+    prometheusVolumeSize: 20Gi
+    alertmanagerReplicas: 1
+  kubeedge:
+    enabled: true
+    cloudCore:
+      cloudHub:
+        advertiseAddress:
+          - <MASTER_IP>
+        service:
+          cloudhubNodePort: "30000"
+          cloudhubQuicNodePort: "30001"
+          cloudhubHttpsNodePort: "30002"
+          cloudstreamNodePort: "30003"
+          tunnelNodePort: "30004"

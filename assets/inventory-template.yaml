@@ -1,0 +1,48 @@
+# KubeKey v4 Inventory Configuration Template
+# Usage: Replace <MASTER_IP>, <NODE1_IP>, <NODE2_IP>, <SSH_USER> with actual values
+
+apiVersion: kubekey.kubesphere.io/v1
+kind: Inventory
+metadata:
+  name: sample-cluster
+spec:
+  hosts:
+    master:
+      connector:
+        type: ssh
+        host: <MASTER_IP>
+        port: 22
+        user: <SSH_USER>
+        ssh_key: ~/.ssh/id_rsa
+      internal_ipv4: <MASTER_IP>
+    node1:
+      connector:
+        type: ssh
+        host: <NODE1_IP>
+        port: 22
+        user: <SSH_USER>
+        ssh_key: ~/.ssh/id_rsa
+      internal_ipv4: <NODE1_IP>
+    node2:
+      connector:
+        type: ssh
+        host: <NODE2_IP>
+        port: 22
+        user: <SSH_USER>
+        ssh_key: ~/.ssh/id_rsa
+      internal_ipv4: <NODE2_IP>
+  groups:
+    k8s_cluster:
+      groups:
+        - kube_control_plane
+        - kube_worker
+    kube_control_plane:
+      hosts:
+        - master
+    kube_worker:
+      hosts:
+        - node1
+        - node2
+    etcd:
+      hosts:
+        - master

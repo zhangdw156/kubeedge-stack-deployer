@@ -1,0 +1,162 @@
+{
+  "version": "v2026.04",
+  "k8s_version": "v1.28.0",
+  "kubesphere_version": "v3.4.1",
+  "kubeedge_version": "v1.13.0",
+  "calico_version": "v3.28.5",
+  
+  "images": {
+    "k8s": [
+      {"src": "registry.k8s.io/kube-apiserver:v1.28.0", "mirror": "registry.cn-hangzhou.aliyuncs.com/google_containers/kube-apiserver:v1.28.0"},
+      {"src": "registry.k8s.io/kube-controller-manager:v1.28.0", "mirror": "registry.cn-hangzhou.aliyuncs.com/google_containers/kube-controller-manager:v1.28.0"},
+      {"src": "registry.k8s.io/kube-proxy:v1.28.0", "mirror": "registry.cn-hangzhou.aliyuncs.com/google_containers/kube-proxy:v1.28.0"},
+      {"src": "registry.k8s.io/kube-scheduler:v1.28.0", "mirror": "registry.cn-hangzhou.aliyuncs.com/google_containers/kube-scheduler:v1.28.0"},
+      {"src": "registry.k8s.io/coredns/coredns:v1.10.1", "mirror": "registry.cn-hangzhou.aliyuncs.com/google_containers/coredns:v1.10.1"},
+      {"src": "registry.k8s.io/pause:3.9", "mirror": "registry.cn-hangzhou.aliyuncs.com/google_containers/pause:3.9"},
+      {"src": "registry.k8s.io/dns/k8s-dns-node-cache:1.22.23", "mirror": "registry.cn-hangzhou.aliyuncs.com/google_containers/k8s-dns-node-cache:1.22.23"}
+    ],
+    "calico": [
+      {"src": "docker.io/calico/cni:v3.28.5", "mirror": "docker.m.daocloud.io/calico/cni:v3.28.5"},
+      {"src": "docker.io/calico/kube-controllers:v3.28.5", "mirror": "docker.m.daocloud.io/calico/kube-controllers:v3.28.5"},
+      {"src": "docker.io/calico/node:v3.28.5", "mirror": "docker.m.daocloud.io/calico/node:v3.28.5"},
+      {"src": "docker.io/calico/typha:v3.28.5", "mirror": "docker.m.daocloud.io/calico/typha:v3.28.5"},
+      {"src": "docker.io/calico/csi:v3.28.5", "mirror": "docker.m.daocloud.io/calico/csi:v3.28.5"},
+      {"src": "docker.io/calico/node-driver-registrar:v3.28.5", "mirror": "docker.m.daocloud.io/calico/node-driver-registrar:v3.28.5"},
+      {"src": "docker.io/calico/pod2daemon-flexvol:v3.28.5", "mirror": "docker.m.daocloud.io/calico/pod2daemon-flexvol:v3.28.5"},
+      {"src": "docker.io/calico/apiserver:v3.28.5", "mirror": "docker.m.daocloud.io/calico/apiserver:v3.28.5"}
+    ],
+    "kubesphere": [
+      {"src": "docker.io/kubesphere/ks-apiserver:v3.4.1", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/ks-apiserver:v3.4.1"},
+      {"src": "docker.io/kubesphere/ks-console:v3.4.1", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/ks-console:v3.4.1"},
+      {"src": "docker.io/kubesphere/ks-controller-manager:v3.4.1", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/ks-controller-manager:v3.4.1"},
+      {"src": "docker.io/kubesphere/ks-installer:v3.4.1", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/ks-installer:v3.4.1"},
+      {"src": "docker.io/kubesphere/kubectl:v1.22.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/kubectl:v1.22.0"}
+    ],
+    "kubeedge": [
+      {"src": "docker.io/kubeedge/cloudcore:v1.13.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/cloudcore:v1.13.0"},
+      {"src": "docker.io/kubesphere/edgeservice:v0.3.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/edgeservice:v0.3.0"},
+      {"src": "docker.io/kubesphere/iptables-manager:v1.13.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/iptables-manager:v1.13.0"}
+    ],
+    "monitoring": [
+      {"src": "docker.io/prom/prometheus:v2.39.1", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/prometheus:v2.39.1"},
+      {"src": "docker.io/kubesphere/prometheus-operator:v0.55.1", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/prometheus-operator:v0.55.1"},
+      {"src": "docker.io/kubesphere/prometheus-config-reloader:v0.55.1", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/prometheus-config-reloader:v0.55.1"},
+      {"src": "docker.io/prom/alertmanager:v0.23.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/alertmanager:v0.23.0"},
+      {"src": "docker.io/prom/node-exporter:v1.3.1", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/node-exporter:v1.3.1"},
+      {"src": "docker.io/kube-state-metrics/kube-state-metrics:v2.6.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/kube-state-metrics:v2.6.0"},
+      {"src": "docker.io/kubesphere/kube-rbac-proxy:v0.11.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/kube-rbac-proxy:v0.11.0"},
+      {"src": "docker.io/kubesphere/notification-manager:v2.3.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/notification-manager:v2.3.0"},
+      {"src": "docker.io/kubesphere/notification-manager-operator:v2.3.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/notification-manager-operator:v2.3.0"},
+      {"src": "docker.io/kubesphere/notification-tenant-sidecar:v3.2.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/notification-tenant-sidecar:v3.2.0"},
+      {"src": "docker.io/grafana/grafana:8.3.4", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/grafana:8.3.4"}
+    ],
+    "storage": [
+      {"src": "docker.io/openebs/provisioner-localpv:4.4.0", "mirror": "docker.m.daocloud.io/openebs/provisioner-localpv:4.4.0"}
+    ],
+    "other": [
+      {"src": "docker.io/mirrorgooglecontainers/defaultbackend-amd64:1.4", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/defaultbackend-amd64:1.4"},
+      {"src": "docker.io/kubesphere/snapshot-controller:v4.0.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/snapshot-controller:v4.0.0"},
+      {"src": "docker.io/csiplugin/snapshot-controller:v4.0.0", "mirror": "registry.cn-beijing.aliyuncs.com/kubesphereio/snapshot-controller:v4.0.0"}
+    ]
+  },
+  
+  "image_tag_commands": {
+    "description": "After pulling mirror images, tag to original names for kubelet/containerd",
+    "critical_note": "Images MUST be tagged in 'k8s.io' namespace for containerd",
+    "examples": [
+      "# K8s core images",
+      "sudo crictl pull registry.cn-hangzhou.aliyuncs.com/google_containers/pause:3.9",
+      "sudo ctr -n k8s.io images tag registry.cn-hangzhou.aliyuncs.com/google_containers/pause:3.9 registry.k8s.io/pause:3.9",
+      "",
+      "# Calico images",
+      "sudo crictl pull docker.m.daocloud.io/calico/cni:v3.28.5",
+      "sudo ctr -n k8s.io images tag docker.m.daocloud.io/calico/cni:v3.28.5 docker.io/calico/cni:v3.28.5",
+      "",
+      "# Prometheus images",
+      "sudo crictl pull registry.cn-beijing.aliyuncs.com/kubesphereio/prometheus:v2.39.1",
+      "sudo ctr -n k8s.io images tag registry.cn-beijing.aliyuncs.com/kubesphereio/prometheus:v2.39.1 docker.io/prom/prometheus:v2.39.1",
+      "sudo crictl pull registry.cn-beijing.aliyuncs.com/kubesphereio/prometheus-config-reloader:v0.55.1",
+      "sudo ctr -n k8s.io images tag registry.cn-beijing.aliyuncs.com/kubesphereio/prometheus-config-reloader:v0.55.1 docker.io/kubesphere/prometheus-config-reloader:v0.55.1",
+      "",
+      "# Snapshot-controller",
+      "sudo crictl pull registry.cn-beijing.aliyuncs.com/kubesphereio/snapshot-controller:v4.0.0",
+      "sudo ctr -n k8s.io images tag registry.cn-beijing.aliyuncs.com/kubesphereio/snapshot-controller:v4.0.0 docker.io/csiplugin/snapshot-controller:v4.0.0"
+    ]
+  },
+  
+  "post_install_fixes": {
+    "ipv6_disable": {
+      "description": "Disable IPv6 to prevent etcd/alertmanager binding issues",
+      "commands": [
+        "sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1",
+        "sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1",
+        "echo 'net.ipv6.conf.all.disable_ipv6=1' | sudo tee /etc/sysctl.d/99-kubernetes.conf",
+        "echo 'net.ipv6.conf.lo.disable_ipv6=1' | sudo tee -a /etc/sysctl.d/99-kubernetes.conf",
+        "sudo sysctl -p /etc/sysctl.d/99-kubernetes.conf"
+      ]
+    },
+    "kubeedge_port_fix": {
+      "description": "Fix KubeEdge tunnelNodePort conflict (default 30003 conflicts with cloudstreamNodePort)",
+      "commands": [
+        "kubectl patch clusterconfiguration ks-installer -n kubesphere-system --type merge -p '{\"spec\":{\"edgeruntime\":{\"kubeedge\":{\"cloudCore\":{\"service\":{\"tunnelNodePort\":\"30004\"}}}}}}'"
+      ],
+      "note": "Apply BEFORE enabling KubeEdge or after first failure"
+    },
+    "image_pull_policy_fix": {
+      "description": "Patch deployments to use IfNotPresent (required for China mirror images)",
+      "commands": [
+        "kubectl patch deployment ks-apiserver -n kubesphere-system -p '{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"ks-apiserver\",\"imagePullPolicy\":\"IfNotPresent\"}]}}}}'",
+        "kubectl patch deployment ks-console -n kubesphere-system -p '{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"ks-console\",\"imagePullPolicy\":\"IfNotPresent\"}]}}}}'",
+        "kubectl patch deployment ks-controller-manager -n kubesphere-system -p '{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"ks-controller-manager\",\"imagePullPolicy\":\"IfNotPresent\"}]}}}}'"
+      ],
+      "note": "Apply after images are pre-pulled and tagged"
+    },
+    "ks_console_api_fix": {
+      "description": "Fix ks-console to use external API server URL (frontend cannot resolve internal DNS)",
+      "commands": [
+        "kubectl get configmap kubesphere-config -n kubesphere-system -o yaml > /tmp/kubesphere-config-backup.yaml",
+        "kubectl get configmap kubesphere-config -n kubesphere-system -o yaml | sed 's|url: http://ks-apiserver|url: http://<MASTER_IP>:30869|g' | kubectl apply -f -",
+        "kubectl rollout restart deployment ks-console -n kubesphere-system"
+      ],
+      "note": "Replace <MASTER_IP> with actual master node IP"
+    }
+  },
+  
+  "lessons_learned": {
+    "one_shot_deployment": "Always use 'kk create cluster' for complete deployment. Separate helm+kubectl approach fails due to missing StorageClass helper pods and PV directory configuration.",
+    "image_pull_order": "Pull and tag images BEFORE cluster creation. KubeKey expects images in k8s.io namespace with correct tags.",
+    "ipv6_critical": "IPv6 MUST be disabled before cluster creation. Otherwise etcd and alertmanager fail to bind.",
+    "storage_provisioner": "openebs-hostpath requires SSH helper pod. kk create cluster configures this automatically. Manual deployment skips this configuration.",
+    "kubeedge_ports": "KubeEdge tunnelNodePort and cloudstreamNodePort both default to 30003. Must set tunnelNodePort to 30004 explicitly.",
+    "prometheus_pvc_manual_fix": "If manual deployment used, create local-storage StorageClass and local PVs BEFORE Prometheus starts. openebs-hostpath will timeout without proper helper pod configuration.",
+    "image_namespace": "Containerd uses 'k8s.io' namespace for Kubernetes images. All tags must use: sudo ctr -n k8s.io images tag <mirror> <original>",
+    "snapshot_controller": "Uses non-standard registry 'csiplugin'. Must pull from KubeSphere mirror and tag to docker.io/csiplugin/snapshot-controller:v4.0.0"
+  },
+  
+  "successful_deployment_summary": {
+    "date": "2026-04-30",
+    "cluster_size": "3 nodes (master + 2 workers)",
+    "versions": {
+      "kubernetes": "v1.28.0",
+      "kubesphere": "v3.4.1",
+      "kubeedge": "v1.13.0",
+      "calico": "v3.28.5",
+      "prometheus": "v2.39.1"
+    },
+    "final_status": {
+      "nodes": "3/3 Ready",
+      "running_pods": 39,
+      "kubesphere_core": "All Running",
+      "kubeedge": "All Running",
+      "prometheus": "2 replicas Running",
+      "node_exporter": "3/3 Running",
+      "hadoop_ecosystem": "Unaffected (Zookeeper/HDFS/HBase/Kafka Running)"
+    },
+    "issues_fixed": [
+      "Prometheus PVC Pending - solved with local-storage + local PV",
+      "snapshot-controller ImagePullBackOff - solved with mirror pull + tag",
+      "KubeEdge port conflict - solved with tunnelNodePort=30004",
+      "imagePullPolicy Always - solved with IfNotPresent patch"
+    ]
+  }
+}
